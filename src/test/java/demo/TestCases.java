@@ -60,65 +60,65 @@ public class TestCases {
     }
 
     @Test
-    public void testCase01() {
-                // Step 1: Start test
-        System.out.println("Start Test case: testCase01");
-        // Step 2: Open the form
-        System.out.println("Opening Google Form");
-        // Step 3: Fill the form
-        System.out.println("Filling the form");
-        // Start of test case 01
-        System.out.println("Start Test case: testCase01");
-        // Open the Google Form
-        System.out.println("Opening Google Form");
-        driver.get("https://docs.google.com/forms/d/e/1FAIpQLSep9LTMntH5YqIXa5nkiPKSs283kdwitBBhXWyZdAS-e4CxBQ/viewform");
+  
 
-        // Q1 – Name. Your copied XPath ended at a <div>; sendKeys must target the <input> inside it.
-        type(By.xpath("(//input[@type='text'])[1]"), "Crio Learner");
+public void testCase01() {
 
-        // Q2 – Why practice automation
-        long epoch = System.currentTimeMillis() / 1000;
-        type(By.xpath("//textarea"), "I want to be the best QA Engineer! " + epoch);
+    // Step 1: Launch the Google Form.
+    System.out.println("TEST STARTED: Google Form automation");
 
-        // Q3 – Experience radio
-        click(By.xpath("//div[@role='radio' and @data-value='3 - 5']"));
+    driver.get("https://docs.google.com/forms/d/e/1FAIpQLSep9LTMntH5YqIXa5nkiPKSs283kdwitBBhXWyZdAS-e4CxBQ/viewform");
 
-        // Q4 – Skills checkboxes
-        for (String skill : new String[]{"Java", "Selenium", "TestNG"}) {
-            click(By.xpath("//div[@role='checkbox' and @aria-label='" + skill + "']"));
-        }
+    // Step 2: Enter the candidate name and feedback.
+    type(By.xpath("(//input[@type='text'])[1]"), "Crio Learner");
 
-        // Q5 – Dropdown. After opening, Google Forms renders a SECOND copy of every option
-        // in a popup. The first match is the hidden one in the closed list (-> not interactable),
-        // so pick the last match.
-        click(By.xpath("//div[@role='listbox']"));
-        click(By.xpath("(//div[@role='option' and @data-value='Mrs'])[last()]"));
-        // Let the popup close before touching the next field
-        wait.until(ExpectedConditions.invisibilityOfElementLocated(
-                By.xpath("//div[@role='presentation']//div[@role='option' and @data-value='Mrs']")));
+    long epoch = System.currentTimeMillis() / 1000;
+    type(By.xpath("//textarea"),
+            "I want to be the best QA Engineer! " + epoch);
 
-        // Q6 – Date (today minus 7 days). Chrome's date input follows the OS locale:
-        // dd-MM-yyyy for India/UK; switch to MM-dd-yyyy if your machine is set to US English.
-        String date = LocalDate.now().minusDays(7).format(DateTimeFormatter.ofPattern("dd-MM-yyyy"));
-        driver.findElement(By.xpath("//input[@type='date']")).sendKeys(date);
+    System.out.println("DETAILS ENTERED: Name and feedback");
 
-        // Q7 – Time 07:30
-        type(By.xpath("//input[@aria-label='Hour']"), "07");
-        type(By.xpath("//input[@aria-label='Minute']"), "30");
+    // Step 3: Select experience and technical skills.
+    click(By.xpath("//div[@role='radio' and @data-value='3 - 5']"));
 
-        // Submit
-        click(By.xpath("//span[text()='Submit']/ancestor::div[@role='button']"));
-
-        // Confirmation page
-        WebElement confirmation = wait.until(ExpectedConditions.visibilityOfElementLocated(
-                By.xpath("//div[contains(text(),'Thanks for your response')]")));
-
-        // Print the confirmation message and verify it
-        System.out.println("Form submitted: " + confirmation.getText());
-        Assert.assertTrue(confirmation.getText().contains("Thanks for your response"),
-                "Google Form submission confirmation was not displayed");
-        System.out.println("End Test case: testCase01");
+    for (String skill : new String[]{"Java", "Selenium", "TestNG"}) {
+        click(By.xpath("//div[@role='checkbox' and @aria-label='" + skill + "']"));
     }
+
+    System.out.println("SKILLS SELECTED: Java, Selenium and TestNG");
+
+    // Step 4: Select the title from the dropdown.
+    click(By.xpath("//div[@role='listbox']"));
+    click(By.xpath("(//div[@role='option' and @data-value='Mrs'])[last()]"));
+
+    
+
+    // Step 5: Enter the date and time.
+    String date = LocalDate.now().minusDays(7)
+            .format(DateTimeFormatter.ofPattern("dd-MM-yyyy"));
+
+    driver.findElement(By.xpath("//input[@type='date']")).sendKeys(date);
+
+    type(By.xpath("//input[@aria-label='Hour']"), "07");
+    type(By.xpath("//input[@aria-label='Minute']"), "30");
+
+    System.out.println("DATE AND TIME ENTERED SUCCESSFULLY");
+
+    // Step 6: Submit the form and verify the confirmation.
+    click(By.xpath("//span[text()='Submit']/ancestor::div[@role='button']"));
+
+    WebElement confirmation = wait.until(ExpectedConditions.visibilityOfElementLocated(
+            By.xpath("//div[contains(text(),'Thanks for your response')]")));
+
+    Assert.assertTrue(
+            confirmation.getText().contains("Thanks for your response"),
+            "Google Form submission confirmation was not displayed"
+    );
+
+    System.out.println("VALIDATION PASSED: " + confirmation.getText());
+    System.out.println("TEST COMPLETED SUCCESSFULLY");
+}
+
 
     @AfterTest
     public void endTest() {
