@@ -61,6 +61,12 @@ public class TestCases {
 
     @Test
     public void testCase01() {
+                // Step 1: Start test
+        System.out.println("Start Test case: testCase01");
+        // Step 2: Open the form
+        System.out.println("Opening Google Form");
+        // Step 3: Fill the form
+        System.out.println("Filling the form");
         // Start of test case 01
         System.out.println("Start Test case: testCase01");
         // Open the Google Form
